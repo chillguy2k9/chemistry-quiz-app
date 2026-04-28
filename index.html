@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcohol Master - Game Đố Hóa Học 11</title>
+    <meta name="description" content="Game đố vui về Alcohol trong chương trình Hóa học lớp 11.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg-canvas" id="bgCanvas"></div>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div id="home-screen">
+        <div class="logo">⚗️</div>
+        <h1>Alcohol Master</h1>
+        <p class="subtitle">Game Đố Hóa Học Lớp 11 · Chương: Alcohol</p>
+        <p class="category-label">Chọn chủ đề để bắt đầu</p>
+        <div class="category-grid">
+            <button class="cat-btn" id="btn-khainiem" onclick="startQuiz('khainiem')">
+                <span class="icon">🧪</span>
+                <span>Khái niệm &amp; Phân loại</span>
+                <span class="q-count" id="count-khainiem">-- câu</span>
+            </button>
+            <button class="cat-btn" id="btn-vatly" onclick="startQuiz('vatly')">
+                <span class="icon">🌡️</span>
+                <span>Tính chất Vật lý</span>
+                <span class="q-count" id="count-vatly">-- câu</span>
+            </button>
+            <button class="cat-btn" id="btn-hoahoc" onclick="startQuiz('hoahoc')">
+                <span class="icon">⚡</span>
+                <span>Tính chất Hóa học</span>
+                <span class="q-count" id="count-hoahoc">-- câu</span>
+            </button>
+            <button class="cat-btn" id="btn-thucte" onclick="startQuiz('thucte')">
+                <span class="icon">🌍</span>
+                <span>Ứng dụng Thực tế</span>
+                <span class="q-count" id="count-thucte">-- câu</span>
+            </button>
+        </div>
+        <div class="leaderboard-section">
+            <p class="lb-title">🏆 Điểm cao nhất</p>
+            <ul class="lb-list" id="lb-list"></ul>
+        </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz-screen" class="hidden">
+        <div class="status-bar">
+            <span class="badge" id="question-count">Câu 1/15</span>
+            <div class="timer-wrap">
+                <span>⏱</span>
+                <span id="timer-display">20</span>
+            </div>
+            <span class="badge" id="score-live">⭐ 0</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div id="question-text"></div>
+        <div id="options-container"></div>
+        <div id="explanation-box" class="hidden"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result-screen" class="hidden">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <div class="result-title" id="result-title">Hoàn thành!</div>
+        <div class="score-big" id="score-display">0/15</div>
+        <p id="feedback-msg"></p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" id="stat-correct" style="color:var(--success)">0</div>
+                <div class="stat-lbl">✅ Đúng</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-wrong" style="color:var(--danger)">0</div>
+                <div class="stat-lbl">❌ Sai</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-time" style="color:var(--warning)">0s</div>
+                <div class="stat-lbl">⏱ Thời gian</div>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="retryQuiz()">🔄 Thử lại</button>
+        <button class="btn-secondary" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p style="color:var(--text-muted);margin-top:16px">Đang tải câu hỏi...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div id="error-screen" class="hidden">
+        <p style="font-size:48px">⚠️</p>
+        <p style="color:var(--danger);font-weight:700">Không thể tải câu hỏi!</p>
+        <p style="color:var(--text-muted);font-size:14px;margin:12px 0">Hãy mở bằng web server (không dùng file://).</p>
+        <button class="btn-primary" onclick="location.reload()">Thử lại</button>
+    </div>
+
+</div>
+
+<script src="js/formula.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
